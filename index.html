@@ -1,766 +1,273 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Charan Chowdary Singu - Computer Science Master's Student</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css">
-
-    <!-- Minimal modal styles (keeps modal working even if style.css missing modal rules) -->
-    <style>
-    .video-modal { display: none; position: fixed; inset: 0; z-index: 2000; align-items: center; justify-content: center; }
-    .video-modal[aria-hidden="false"] { display: flex; }
-    .video-modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); }
-    .video-modal-content { position: relative; width: min(1100px, 95%); max-height: 90vh; overflow: auto; background: #0b0f14; border-radius: 12px; padding: 20px; z-index: 2001; box-shadow: 0 20px 60px rgba(0,0,0,0.4); color: #fff; }
-    .video-modal-close { position: absolute; top: 12px; right: 12px; background: transparent; border: none; font-size: 20px; cursor: pointer; color: #fff; }
-    .project-video { width: 100%; height: auto; border-radius: 8px; background: #000; }
-    @media (max-width: 640px) {
-        .video-modal-content { padding: 12px; }
-    }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charan Chowdary Singu — Software Engineer</title>
+<meta name="description" content="Charan Chowdary Singu — Software Engineer in Dublin, Ireland. MSc Computer Science (2.1), University College Dublin. Full-stack development with Python, TypeScript, React, Flask/FastAPI and AWS, plus machine learning, networking and cybersecurity.">
+<meta property="og:title" content="Charan Chowdary Singu — Software Engineer">
+<meta property="og:description" content="MSc Computer Science (2.1), UCD. Full-stack · Cloud · Machine Learning. Based in Dublin, Ireland.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/dublin-bikes-hero-web.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2306060b'/%3E%3Ctext x='50' y='68' font-size='56' font-family='Arial' font-weight='800' fill='%23c8f169' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="bg-glow"></div>
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <span>Charan</span>
-                <div class="logo-dot"></div>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                 <li><a href="#achievements">Achievements</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="theme-toggle" id="themeToggle">🌙</button>
-        </div>
-    </nav>
+<header class="nav" id="top">
+  <a class="logo" href="#top" aria-label="Charan Chowdary Singu — home">CS<span>.</span></a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-cta">
+    <a class="btn btn-ghost magnetic" href="https://github.com/charansingu" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn btn-solid magnetic" href="assets/Charan-Singu-Resume.pdf" download>Resume ↓</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
+  <a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  <a href="assets/Charan-Singu-Resume.pdf" download>Download Resume ↓</a>
+</div>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <p class="pill">
-                        <span class="dot"></span>
-                        Available for opportunities
-                    </p>
-                    <h1 class="hero-title">
-                        Master's Student in <span class="grad">Computer Science</span>
-                    </h1>
-                    <p class="hero-sub">
-                        Passionate about innovation, web development, networking, and cybersecurity. Award-winning projects and hands-on experience.
-                    </p>
-                    <div class="cta-buttons">
-    <a href="./resume.pdf" download="Charan_Chowdary_Resume.pdf" class="btn btn-primary" data-download="cv">
-        📥 Download CV
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="hero-fallback" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="hero-kicker reveal"><span class="dot"></span> Available for software internships &amp; new-grad roles · Dublin, Ireland</p>
+    <h1 class="hero-name" aria-label="Charan Chowdary Singu">
+      <span class="line"><span class="word">CHARAN</span></span>
+      <span class="line"><span class="word outline">CHOWDARY</span></span>
+      <span class="line"><span class="word">SINGU<em>.</em></span></span>
+    </h1>
+    <div class="hero-sub reveal">
+      <p class="hero-role">Software Engineer — <strong>Full-Stack · Cloud · Machine Learning</strong></p>
+      <p class="hero-desc">MSc Computer Science (2.1), University College Dublin. I build data-driven products with Python, TypeScript, React, Flask/FastAPI and AWS — with a background in networking and cybersecurity.</p>
+      <p class="hero-auth">Authorised to work full-time in Ireland (Stamp 1G, first year) — no employer sponsorship required during this permission.</p>
+    </div>
+    <div class="hero-actions reveal">
+      <a class="btn btn-solid btn-lg magnetic" href="#projects">View Projects <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-ghost btn-lg magnetic" href="assets/Charan-Singu-Resume.pdf" download>Download Resume ↓</a>
+      <a class="btn btn-ghost btn-lg magnetic" href="assets/Charan-Singu-Resume.pdf" target="_blank" rel="noopener">View Resume ↗</a>
+      <a class="btn btn-ghost btn-lg magnetic" href="https://www.linkedin.com/in/charan-singu/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="hero-meta" aria-hidden="true">
+    <span>53.3498° N, 6.2603° W</span><span class="scroll-hint">Scroll<i></i></span><span>EST. DUBLIN</span>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Python ✦ TypeScript ✦ React ✦ Flask ✦ FastAPI ✦ AWS ✦ Machine Learning ✦ Docker ✦ Kubernetes ✦ PostgreSQL ✦ Cybersecurity ✦&nbsp;</span>
+    <span>Python ✦ TypeScript ✦ React ✦ Flask ✦ FastAPI ✦ AWS ✦ Machine Learning ✦ Docker ✦ Kubernetes ✦ PostgreSQL ✦ Cybersecurity ✦&nbsp;</span>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="section-head reveal"><span class="index">01</span><h2>About</h2><span class="rule"></span></div>
+  <div class="about-grid">
+    <div class="about-photo reveal tilt">
+      <img src="assets/profile-web.jpg" alt="Portrait of Charan Chowdary Singu" width="800" height="800" loading="lazy">
+      <div class="photo-tag">Dublin, Ireland</div>
+    </div>
+    <div class="about-copy">
+      <p class="lead reveal">Full-stack developer who ships <em>end-to-end</em> — from live data pipelines and ML models to the interface people actually touch.</p>
+      <p class="reveal">I'm a recent MSc Computer Science (2.1) graduate of University College Dublin, based in Dublin. My core stack is Python, TypeScript, React, Flask/FastAPI and AWS, and I bring an unusual extra dimension: a background in networking and cybersecurity from my B.E. in Electronics &amp; Communication Engineering and a research internship at India's National Atmospheric Research Laboratory.</p>
+      <p class="reveal">I've led a front-end team through a 12-week research practicum, built predictive systems on live city data, taught labs to UCD students, and shipped prototypes in IoT, medical robotics and fintech. I'm now looking for software internship and new-grad roles where I can build products that matter.</p>
+      <div class="stats reveal">
+        <div class="stat"><strong data-count="95" data-suffix="%">0%</strong><span>fuel-sensing accuracy</span></div>
+        <div class="stat"><strong data-count="50" data-suffix="%">0%</strong><span>faster incident response</span></div>
+        <div class="stat"><strong data-count="12" data-suffix="-wk">0</strong><span>research practicum led</span></div>
+        <div class="stat"><strong>2.1</strong><span>MSc, University College Dublin</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section" id="projects">
+  <div class="section-head reveal"><span class="index">02</span><h2>Featured Projects</h2><span class="rule"></span></div>
+
+  <article class="project reveal">
+    <a class="project-media tilt" href="https://github.com/charansingu/dublin-bikes" target="_blank" rel="noopener" aria-label="Dublin Bikes on GitHub">
+      <img class="parallax" src="assets/dublin-bikes-hero-web.jpg" alt="Dublin Bikes landing page — Safe. Smart. Affordable." width="1600" height="1042" loading="lazy">
+      <span class="media-badge">Flagship · Live data + ML</span>
     </a>
-    <button class="btn btn-secondary" onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})">View My Work</button>
-    <button class="btn btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Get In Touch</button>
-</div>
-                </div>
-                
-                <div class="profile-card">
-                    <div class="profile-photo">
-                        <img src="./profile.jpeg" alt="Charan Chowdary Singu">
-                    </div>
-                    <div class="profile-info">
-                        <h2 class="profile-name">Charan Chowdary Singu</h2>
-                        <p class="profile-title">Master's Student</p>
-                        <p class="profile-uni">University College Dublin</p>
-                        
-                        <div class="interests">
-                            <span class="interest-tag">Web Dev</span>
-                            <span class="interest-tag">Networking</span>
-                            <span class="interest-tag">Security</span>
-                            <span class="interest-tag">Innovation</span>
-                        </div>
-
-                        <p class="profile-bio">
-                            Passionate about building innovative solutions. Background in Electronics & Communication Engineering with multiple award-winning projects.
-                        </p>
-
-                        <div class="contact-links">
-                            <a href="tel:+353899580651" class="contact-link">
-                                <span class="contact-icon">📞</span>
-                                <span>+353 89 958 0651</span>
-                            </a>
-                            <a href="mailto:charansingu09@gmail.com" class="contact-link">
-                                <span class="contact-icon">✉️</span>
-                                <span>charansingu09@gmail.com</span>
-                            </a>
-                            <a href="#" class="contact-link">
-                                <span class="contact-icon">📍</span>
-                                <span>Dublin, Ireland</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2>About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>Professional Summary</h3>
-                    <p>Highly motivated MSc Computer Science graduate with strong hands-on experience in building full-stack, data-driven applications. Specializing in <strong>AI/ML, cloud computing, and modern web technologies</strong>. I design and develop end-to-end systems with expertise in RESTful APIs, React with TypeScript, TailwindCSS, Flask/Spring Boot backends, and cloud deployment using AWS.</p>
-                    
-                    <h3>Education</h3>
-                    <p><strong>Master's in Computer Science</strong> - University College Dublin</p>
-                    <p><strong>Bachelor's in Electronics & Communication Engineering</strong></p>
-                    
-                    <h3>Core Competencies</h3>
-                    <p>Full-stack development • Predictive modeling • API design • Database architecture • Cloud computing (AWS) • Machine Learning • Real-time data processing • Interactive visualizations</p>
-                </div>
-                <div class="achievements">
-                    <h3>Key Strengths</h3>
-                    <ul>
-                        <li>✨ Full-Stack Development (React, Flask, Node.js)</li>
-                        <li>🤖 AI/ML & Predictive Modeling (XGBoost, Scikit-Learn)</li>
-                        <li>☁️ Cloud Deployment (AWS EC2, RDS, Docker)</li>
-                        <li>🔐 Secure Authentication (JWT-based systems)</li>
-                        <li>📊 Data Analytics & Visualization</li>
-                        <li>🚀 Agile Development & Git/GitHub</li>
-                        <li>🎯 Product-Driven & User-Centric Design</li>
-                        <li>🧠 Problem-Solving Mindset</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-<section id="education" class="education">
-  <div class="container">
-    <h2>Education</h2>
-    <p class="section-subtitle">Academic foundation with strong emphasis on hands-on, industry-aligned projects</p>
-
-    <div class="education-grid">
-      <!-- MSc at UCD -->
-      <div class="education-card">
-        <div class="education-header">
-          <h3 class="education-degree">MSc in Computer Science</h3>
-          <p class="education-institution">University College Dublin, Ireland</p>
-          <p class="education-duration">Specialised in Web Development, Cloud Computing, and Information Security</p>
-        </div>
-        <p class="education-desc">
-          Completed project-driven modules and industry-aligned applications; recognised with the UCD Advantage Award (2024–2025) for extracurricular and professional engagement.
-        </p>
-        <div class="education-tags">
-          <span class="edu-badge">Web Development</span>
-          <span class="edu-badge">Cloud Computing</span>
-          <span class="edu-badge">InfoSec</span>
-          <span class="edu-badge accent">UCD Advantage Award</span>
-        </div>
-      </div>
-
-      <!-- Bachelor’s at R.M.D. (Anna University) -->
-      <div class="education-card">
-        <div class="education-header">
-          <h3 class="education-degree">Bachelor's in Electronics and Communication Engineering</h3>
-          <p class="education-institution">R.M.D. Engineering College (Anna University)</p>
-          <p class="education-duration">Overall department rank across four academic years</p>
-        </div>
-        <p class="education-desc">
-          Served as a student leader throughout the programme, demonstrating sustained academic excellence, leadership, and initiative.
-        </p>
-        <div class="education-tags">
-          <span class="edu-badge">Academic Excellence</span>
-          <span class="edu-badge">Leadership</span>
-          <span class="edu-badge">Anna University</span>
-        </div>
-      </div>
+    <div class="project-copy">
+      <p class="project-no">P.01</p>
+      <h3>Dublin Bikes</h3>
+      <p class="project-sub">Real-Time &amp; Predictive Web App</p>
+      <p>Real-time bike-sharing platform for Dublin with live station availability and machine-learning predictions, so riders know where bikes and docks will be before they set out. Station search with a minimum-bikes filter, live weather widget and user accounts, deployed on AWS EC2.</p>
+      <ul class="tags"><li>Python</li><li>Flask</li><li>MySQL</li><li>scikit-learn</li><li>AWS EC2</li><li>Scrum</li></ul>
+      <p class="project-detail">Built the Flask/MySQL backend integrating live data feeds; trained linear regression and random forest models for availability prediction; facilitated Scrum standups and sprint planning.</p>
+      <a class="text-link magnetic" href="https://github.com/charansingu/dublin-bikes" target="_blank" rel="noopener">View showcase on GitHub ↗</a>
     </div>
+    <div class="project-strip reveal">
+      <img class="parallax" src="assets/dublin-bikes-map.jpg" alt="Dublin Bikes station map with live availability markers across Dublin" width="1600" height="569" loading="lazy">
+    </div>
+  </article>
+
+  <article class="project flip reveal">
+    <a class="project-media tilt" href="https://github.com/charansingu/smarttrip-nyc" target="_blank" rel="noopener" aria-label="SmartTrip NYC on GitHub">
+      <img class="parallax" src="assets/smarttrip-explore.jpg" alt="SmartTrip NYC explore places view with busyness ratings and crowd markers on a New York map" width="1600" height="816" loading="lazy">
+      <span class="media-badge">Front-end lead · AI</span>
+    </a>
+    <div class="project-copy">
+      <p class="project-no">P.02</p>
+      <h3>SmartTrip NYC</h3>
+      <p class="project-sub">Crowd-Aware Urban Itinerary Planner</p>
+      <p>Itinerary planner for New York City that factors crowd levels into every plan — AI trip generation from a short prompt, busyness ratings with high/medium/low crowd markers, timed itineraries with recommended visit times, saved places, Google Maps export and TikTok trending-place discovery.</p>
+      <ul class="tags"><li>React</li><li>TypeScript</li><li>REST APIs</li><li>JWT Auth</li><li>State Management</li></ul>
+      <p class="project-detail">Led front-end development across a 12-week summer research practicum, delivering a fully functional planner: responsive UI, reusable modular components, JWT authentication and protected routes.</p>
+      <a class="text-link magnetic" href="https://github.com/charansingu/smarttrip-nyc" target="_blank" rel="noopener">View showcase on GitHub ↗</a>
+    </div>
+    <div class="project-strip reveal">
+      <img class="parallax" src="assets/smarttrip-itinerary-web.jpg" alt="SmartTrip NYC timed itinerary with recommended visit times and Google Maps export" width="1600" height="816" loading="lazy">
+    </div>
+  </article>
+
+  <div class="project-cards">
+    <article class="card reveal tilt">
+      <div class="card-art art-jacket" aria-hidden="true"><span>IoT</span></div>
+      <p class="project-no">P.03</p>
+      <h3>Smart Jacket IoT System</h3>
+      <p class="project-sub">Coal Miner Protection</p>
+      <p>Wearable health and environmental sensing jacket for coal miners with automated emergency alerts — cutting incident response time by <strong>50%</strong>.</p>
+      <ul class="tags"><li>IoT</li><li>Embedded</li><li>Sensors</li><li>Alerting</li></ul>
+    </article>
+    <article class="card reveal tilt">
+      <div class="card-art art-fuel" aria-hidden="true"><span>95%</span></div>
+      <p class="project-no">P.04</p>
+      <h3>Fuel Measurement System</h3>
+      <p class="project-sub">Non-Invasive Sensing · Forge</p>
+      <p>Non-invasive fuel measurement system built as an Innovation Engineer at Forge Innovation and Ventures, achieving approximately <strong>95% accuracy</strong>.</p>
+      <ul class="tags"><li>Prototyping</li><li>Signal Processing</li><li>Python</li></ul>
+    </article>
+    <article class="card reveal tilt">
+      <div class="card-art art-security" aria-hidden="true"><span>SEC</span></div>
+      <p class="project-no">P.05</p>
+      <h3>OWASP Juice Shop</h3>
+      <p class="project-sub">Cybersecurity</p>
+      <p>Web application vulnerability discovery and exploitation with secure-fix demonstrations, using Burp Suite and OWASP ZAP.</p>
+      <ul class="tags"><li>Burp Suite</li><li>OWASP ZAP</li><li>Pen Testing</li></ul>
+    </article>
   </div>
 </section>
 
-    <!-- Experience Section (Add after About Section, before Projects) -->
-<section id="experience" class="experience">
-  <div class="container">
-    <h2>Professional Experience</h2>
-    <p class="section-subtitle">Real-world innovation and research experience across emerging technologies</p>
-    
-    <div class="experience-grid">
-      <!-- Forge Innovation Experience Card -->
-      <div class="experience-card" data-experience="forge">
-        <div class="experience-header">
-          <div class="experience-title-block">
-            <h3 class="experience-role">Innovation Engineer</h3>
-            <p class="experience-company">Forge Innovation & Ventures</p>
-            <p class="experience-duration">Oct 2023 – May 2024</p>
-          </div>
-          <button class="btn btn-small view-details-btn" data-expand="forge">View More</button>
-        </div>
-        
-        <div class="experience-preview">
-          <p class="experience-summary">Contributed to multiple interdisciplinary projects spanning IoT, embedded systems, UI/UX, fintech, and 3D modelling in a highly collaborative innovation environment.</p>
-          
-          <div class="experience-tech">
-            <span class="tech-badge-small">IoT</span>
-            <span class="tech-badge-small">Embedded Systems</span>
-            <span class="tech-badge-small">UI/UX Design</span>
-            <span class="tech-badge-small">Prototyping</span>
-            <span class="tech-badge-small">Fintech</span>
-          </div>
-        </div>
+<!-- ============ EXPERIENCE ============ -->
+<section class="section" id="experience">
+  <div class="section-head reveal"><span class="index">03</span><h2>Experience</h2><span class="rule"></span></div>
+  <div class="timeline">
+    <article class="job reveal">
+      <div class="job-when">Jan — May 2026</div>
+      <div class="job-body">
+        <h3>Academic Demonstrator</h3>
+        <p class="job-org">University College Dublin</p>
+        <p>Lab sessions and debugging support across three modules — helping students with software setup, Unix/Windows/macOS configuration, development environments, coursework evaluation and secure software practices.</p>
       </div>
-
-      <!-- NARL Internship Experience Card -->
-      <div class="experience-card" data-experience="narl">
-        <div class="experience-header">
-          <div class="experience-title-block">
-            <h3 class="experience-role">Research Intern</h3>
-            <p class="experience-company">National Atmospheric Research Lab (NARL)</p>
-            <p class="experience-duration">Jun 2023 – Aug 2023</p>
-          </div>
-          <button class="btn btn-small view-details-btn" data-expand="narl">View More</button>
-        </div>
-        
-        <div class="experience-preview">
-          <p class="experience-summary">Worked on mission-critical systems for secure transmission of atmospheric and weather data from NARL to ISRO launch facilities under Scientist-D Munirajulu.</p>
-          
-          <div class="experience-tech">
-            <span class="tech-badge-small">Data Communication</span>
-            <span class="tech-badge-small">Telemetry</span>
-            <span class="tech-badge-small">Systems Design</span>
-            <span class="tech-badge-small">ISRO Integration</span>
-            <span class="tech-badge-small">Research</span>
-          </div>
-        </div>
+    </article>
+    <article class="job reveal">
+      <div class="job-when">Oct 2023 — May 2024</div>
+      <div class="job-body">
+        <h3>Innovation Engineer</h3>
+        <p class="job-org">Forge Innovation and Ventures, India</p>
+        <p>Built a non-invasive fuel measurement system at ~95% accuracy; designed medical-robotics and fintech interfaces reducing operational complexity by up to 20% and improving engagement by 15%; IoT/smart-city prototypes improving data reliability by ~25%.</p>
       </div>
-
-      <!-- UCD Demonstrator Experience Card -->
-      <div class="experience-card" data-experience="ucd-demonstrator">
-        <div class="experience-header">
-          <div class="experience-title-block">
-            <h3 class="experience-role">Demonstrator (Teaching Assistant)</h3>
-            <p class="experience-company">University College Dublin — School of Computer Science</p>
-            <p class="experience-duration">2025 – Present</p>
-          </div>
-          <button class="btn btn-small view-details-btn" data-expand="ucd-demonstrator">View More</button>
-        </div>
-
-        <div class="experience-preview">
-          <p class="experience-summary">
-            Supporting 200+ students across Software Engineering, Web Development, and Operating Systems with hands-on guidance in labs, debugging, and applied learning.
-          </p>
-          <div class="experience-tech">
-            <span class="tech-badge-small">Java</span>
-            <span class="tech-badge-small">Python</span>
-            <span class="tech-badge-small">React</span>
-            <span class="tech-badge-small">TypeScript</span>
-            <span class="tech-badge-small">Linux</span>
-          </div>
-        </div>
+    </article>
+    <article class="job reveal">
+      <div class="job-when">Jun — Aug 2023</div>
+      <div class="job-body">
+        <h3>Intern, Computer Data Management Group</h3>
+        <p class="job-org">National Atmospheric Research Laboratory (NARL), India</p>
+        <p>Firewall scanning, vulnerability assessment and penetration testing; cryptography and Linux networking for secure data communication; SQL data retrieval for research teams.</p>
       </div>
-    </div>
+    </article>
   </div>
 </section>
 
-<!-- Experience Details Modal -->
-<div id="experienceModal" class="experience-modal" aria-hidden="true" role="dialog">
-  <div class="experience-modal-backdrop" id="experienceBackdrop"></div>
-  <div class="experience-modal-content" role="document">
-    <button class="experience-modal-close" id="closeExperienceModal" aria-label="Close">✕</button>
-    <div id="experienceModalBody">
-      <!-- Dynamically populated -->
-    </div>
-  </div>
-</div>
-
-   <!-- Projects Section -->
-<section id="projects" class="projects">
-  <div class="container">
-    <h2>Featured Projects</h2>
-    <p class="section-subtitle">Award-winning projects showcasing innovation in web development, networking, and security</p>
-    
-    <div class="projects-filter">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="web">Web Development</button>
-      <button class="filter-btn" data-filter="ai">AI & Data Science</button>
-      <button class="filter-btn" data-filter="iot">IoT & Hardware</button>
-      <button class="filter-btn" data-filter="security">Security</button>
-    </div>
-
-    <div class="projects-grid">
-      <!-- Dublin Bikes Project -->
-      <div class="project-card" data-category="web,ai">
-        <div class="project-image">
-          <img src="./dublin-bikes.jpeg" alt="Dublin Bikes Project">
-          <div class="project-badge">Distinction Grade</div>
-        </div>
-        <div class="project-content">
-          <h3>Dublin Bikes - Smart Urban Mobility</h3>
-          <p class="project-short-desc">
-            Real-time bike-sharing platform with AI predictions and interactive mapping.
-          </p>
-          
-          <div class="project-org">
-            <span class="org-badge">📍 University College Dublin</span>
-          </div>
-
-          <div class="project-tech-short">
-            <span class="tech-badge-small">Python</span>
-            <span class="tech-badge-small">Flask</span>
-            <span class="tech-badge-small">React</span>
-            <span class="tech-badge-small">Scikit-Learn</span>
-          </div>
-
-          <button class="btn btn-primary btn-small view-details-btn" data-project="dublin-bikes">View Details</button>
-        </div>
-      </div>
-
-      <!-- SmartTrip NYC Project -->
-      <div class="project-card" data-category="web,ai">
-        <div class="project-image">
-          <img src="./smarttrip-nyc.jpeg" alt="SmartTrip NYC Project">
-          <div class="project-badge">Full-Stack Application</div>
-        </div>
-        <div class="project-content">
-          <h3>SmartTrip NYC - Intelligent Travel Planning</h3>
-          <p class="project-short-desc">
-            Full-stack travel planner with AI recommendations and Google Maps integration.
-          </p>
-          
-          <div class="project-org">
-            <span class="org-badge">🎯 Full-Stack Development</span>
-          </div>
-
-          <div class="project-tech-short">
-            <span class="tech-badge-small">React</span>
-            <span class="tech-badge-small">TypeScript</span>
-            <span class="tech-badge-small">Flask</span>
-            <span class="tech-badge-small">AWS</span>
-          </div>
-
-          <button class="btn btn-primary btn-small view-details-btn" data-project="smarttrip-nyc">View Details</button>
-        </div>
-      </div>
-
-      <!-- Smart Safety Jacket Project -->
-      <div class="project-card" data-category="iot,hardware,embedded">
-        <div class="project-image">
-          <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1600&auto=format&fit=crop" alt="Smart Safety Jacket">
-          <div class="project-badge">Team Innovation — IoT</div>
-        </div>
-        <div class="project-content">
-          <h3>Smart Safety Jacket – Coal Miner Protection</h3>
-          <p class="project-short-desc">
-            IoT solution for real-time health monitoring and safety alerts in mining environments.
-          </p>
-          
-          <div class="project-org">
-            <span class="org-badge">🏭 Industrial Safety</span>
-          </div>
-
-          <div class="project-tech-short">
-            <span class="tech-badge-small">Embedded C</span>
-            <span class="tech-badge-small">IoT</span>
-            <span class="tech-badge-small">Arduino</span>
-            <span class="tech-badge-small">GSM/RFID</span>
-          </div>
-
-          <button class="btn btn-primary btn-small view-details-btn" data-project="smart-jacket">View Details</button>
-        </div>
-      </div>
-
-      <!-- Forge Capacitance Fuel-Level Sensing -->
-      <div class="project-card" data-category="iot,hardware,embedded">
-        <div class="project-image">
-          <img src="./forge-fuel-sensor.jpeg" alt="Forge fuel level prototype">
-          <div class="project-badge">Prototype — Lab-tested</div>
-        </div>
-        <div class="project-content">
-          <h3>Capacitance-based Fuel Level Sensing</h3>
-          <p class="project-short-desc">
-            Non-intrusive sensing solution for vehicle fuel tanks using capacitance measurements.
-          </p>
-          
-          <div class="project-org">
-            <span class="org-badge">🔧 Prototype Lab (Forge)</span>
-          </div>
-
-          <div class="project-tech-short">
-            <span class="tech-badge-small">Embedded C</span>
-            <span class="tech-badge-small">Arduino</span>
-            <span class="tech-badge-small">Signal Processing</span>
-            <span class="tech-badge-small">Python</span>
-          </div>
-
-          <button class="btn btn-primary btn-small view-details-btn" data-project="forge-fuel">View Details</button>
-        </div>
-      </div>
-
-      <!-- OWASP Juice Shop -->
-      <div class="project-card" data-category="security">
-        <div class="project-image">
-          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1600&auto=format&fit=crop" alt="Cybersecurity">
-          <div class="project-badge">Internship — Demo Video</div>
-        </div>
-        <div class="project-content">
-          <h3>OWASP Juice Shop – Cybersecurity</h3>
-          <p class="project-short-desc">
-            Web app vulnerability discovery and exploitation with secure fixes demonstration.
-          </p>
-
-          <div class="project-org">
-            <span class="org-badge">🏢 Indian Servers Company</span>
-          </div>
-
-          <div class="project-tech-short">
-            <span class="tech-badge-small">Burp Suite</span>
-            <span class="tech-badge-small">OWASP ZAP</span>
-            <span class="tech-badge-small">Penetration Testing</span>
-            <span class="tech-badge-small">Security</span>
-          </div>
-
-          <button class="btn btn-primary btn-small view-details-btn" data-project="juice-shop">View Details</button>
-          <!-- Local video play button -->
-          <button class="btn btn-secondary btn-small" data-video="./videos/juice-shop-demo.mp4">▶ Play Demo</button>
-        </div>
-      </div>
-    </div>
+<!-- ============ SKILLS ============ -->
+<section class="section" id="skills">
+  <div class="section-head reveal"><span class="index">04</span><h2>Skills</h2><span class="rule"></span></div>
+  <div class="skills-grid">
+    <div class="skill-group reveal"><h3>Languages</h3><ul><li>Python</li><li>TypeScript / JavaScript</li><li>SQL</li></ul></div>
+    <div class="skill-group reveal"><h3>Frontend</h3><ul><li>React</li><li>React Native</li><li>Redux</li><li>Tailwind CSS</li><li>HTML / CSS</li></ul></div>
+    <div class="skill-group reveal"><h3>Backend</h3><ul><li>Flask</li><li>FastAPI</li><li>Node.js</li><li>REST APIs</li><li>Microservices</li><li>RabbitMQ</li><li>Postman</li></ul></div>
+    <div class="skill-group reveal"><h3>Databases</h3><ul><li>PostgreSQL</li><li>MySQL</li></ul></div>
+    <div class="skill-group reveal"><h3>Cloud &amp; DevOps</h3><ul><li>AWS</li><li>Docker</li><li>Kubernetes</li><li>CI/CD</li><li>Git</li><li>Agile / Scrum</li></ul></div>
+    <div class="skill-group reveal"><h3>Machine Learning</h3><ul><li>Linear Regression</li><li>Random Forest</li><li>scikit-learn</li></ul></div>
+    <div class="skill-group reveal"><h3>Security &amp; Networking</h3><ul><li>Penetration Testing</li><li>Ethical Hacking</li><li>Cryptography</li><li>Linux Networking</li><li>Firewall Management</li></ul></div>
   </div>
 </section>
 
-<!-- Project Details Modal -->
-<div id="projectModal" class="project-modal" aria-hidden="true" role="dialog">
-  <div class="project-modal-backdrop" id="projectBackdrop"></div>
-  <div class="project-modal-content" role="document">
-    <button class="project-modal-close" id="closeProjectModal" aria-label="Close">✕</button>
-    <div id="projectModalBody">
-      <!-- Dynamically populated -->
-    </div>
+<!-- ============ EDUCATION + ACHIEVEMENTS ============ -->
+<section class="section" id="education">
+  <div class="section-head reveal"><span class="index">05</span><h2>Education &amp; Achievements</h2><span class="rule"></span></div>
+  <div class="edu-grid">
+    <article class="edu reveal">
+      <p class="job-when">Sep 2024 — Jan 2026</p>
+      <h3>MSc Computer Science (2.1)</h3>
+      <p class="job-org">University College Dublin</p>
+      <p>Relevant coursework: Cloud Computing, Information Security, Secure Software Engineering, Machine Learning.</p>
+    </article>
+    <article class="edu reveal">
+      <p class="job-when">2020 — 2024</p>
+      <h3>B.E. Electronics &amp; Communication Engineering</h3>
+      <p class="job-org">R.M.D Engineering College</p>
+      <p>Foundation in embedded systems, networking and communication engineering.</p>
+    </article>
   </div>
-</div>
-    <!-- Achievements Section (cards + filters) -->
-    <section id="achievements" class="achievements-section">
-        <div class="container">
-            <h2>Achievements</h2>
-            <p class="section-subtitle">Selected awards, internships, certifications and industry recognitions</p>
-
-            <div class="achievements-filter" id="achFilter">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="Academic Achievement">Academic</button>
-                <button class="filter-btn" data-filter="Competition & Innovation">Competition</button>
-                <button class="filter-btn" data-filter="Professional Certification">Certifications</button>
-                <button class="filter-btn" data-filter="Research & Internship">Research</button>
-                <button class="filter-btn" data-filter="Industry Exposure">Industry</button>
-                <button class="filter-btn" data-filter="Entrepreneurship">Entrepreneurship</button>
-                <button class="filter-btn" data-filter="Continuous Learning">Learning</button>
-                <button class="filter-btn" data-filter="Award & Recognition">Awards</button>
-            </div>
-
-            <div class="achievements-grid">
-                <div class="achievement-card" data-category="Academic Achievement" id="undergraduate-rank">
-                    <div class="achievement-head">
-                        <h3>7th Rank – Overall Department</h3>
-                        <div class="date-badge">Undergraduation (All Four Years)</div>
-                    </div>
-                    <div class="achievement-meta">
-                        <span class="meta-org">Undergraduate Institution</span>
-                        <span class="achievement-tag">Academic Achievement</span>
-                    </div>
-                    <p class="achievement-desc">Achieved 7th rank overall in the department across all four years, reflecting consistent academic excellence and dedication. Earned formal recognition and a departmental prize for sustained high performance.</p>
-                </div>
-                <div class="achievement-card" data-category="Competition & Innovation" id="hackathon-winner">
-                    <div class="achievement-head">
-                        <h3>Hackathon Winner – First Place</h3>
-                        <div class="date-badge">Undergraduation</div>
-                    </div>
-                    <div class="achievement-meta">
-                        <span class="meta-org">Undergraduate College</span>
-                        <span class="achievement-tag">Competition & Innovation</span>
-                    </div>
-                    <p class="achievement-desc">Secured first position in a college hackathon, demonstrating strong problem-solving, teamwork, and innovation. Regular participant in hackathons and ideathons with multiple prizes and recognition for technical creativity.</p>
-                </div>
-
-                <div class="achievement-card" data-category="Professional Certification" id="cybersecurity-certifications">
-                    <div class="achievement-head">
-                        <h3>Cybersecurity & Networking Certifications</h3>
-                        <div class="date-badge">Undergraduation</div>
-                    </div>
-                    <div class="achievement-meta">
-                        <span class="meta-org">IBM & Cisco</span>
-                        <span class="achievement-tag">Professional Certification</span>
-                    </div>
-                    <p class="achievement-desc">Completed certifications including IBM Cybersecurity Fundamentals and Cisco's Introduction to Cybersecurity and Networking, strengthening practical security and networking knowledge.</p>
-                </div>
-
-                <div class="achievement-card" data-category="Research & Internship" id="isro-internship">
-                    <div class="achievement-head">
-                        <h3>Research Internship – Department of Space (NARL)</h3>
-                        <div class="date-badge">Undergraduation</div>
-                    </div>
-                    <div class="achievement-meta">
-                        <span class="meta-org">ISRO / Department of Space, India</span>
-                        <span class="achievement-tag">Research & Internship</span>
-                    </div>
-                    <p class="achievement-desc">Selected for a competitive internship under ISRO's NRL body. Collaborated with scientists on research-driven projects, gaining exposure to high-impact scientific work and professional research practice.</p>
-                </div>
-
-                <div class="achievement-card" data-category="Industry Exposure" id="aws-new-relic-event">
-                     <div class="achievement-head">
-                        <h3>AWS x New Relic Industry Event</h3>
-                        <div class="date-badge">Post-Undergraduation</div>
-                    </div>
-                    <div class="achievement-meta">
-                        <span class="meta-org">AWS & New Relic</span>
-                        <span class="achievement-tag">Industry Exposure</span>
-                    </div>
-                    <p class="achievement-desc">Attended an exclusive AWS & New Relic event, engaged with industry experts and Amazon engineers, and gained hands-on insights into cloud systems and observability tools. Notably the youngest participant.</p>
-                </div>
-
-                <div class="achievement-card" data-category="Entrepreneurship" id="startup-ide-bootcamp">
-                    <div class="achievement-head">
-                        <h3>Startup Selected for IDE Bootcamp</h3>
-                        <div class="date-badge">Post-Undergraduation</div>
-                    </div>
-                    <div class="achievement-meta">
-                        <span class="meta-org">Government of India</span>
-                        <span class="achievement-tag">Entrepreneurship</span>
-                    </div>
-                    <p class="achievement-desc">Founded a startup shortlisted for the IDE Bootcamp by the Government of India. Pitched to senior experts, received strategic feedback, and gained exposure to startup growth and leadership.</p>
-                </div>
-
-                <div class="achievement-card" data-category="Continuous Learning" id="additional-certifications">
-                    <div class="achievement-head">
-                        <h3>Advanced Technical & Professional Certifications</h3>
-                        <div class="date-badge">Ongoing</div>
-                    </div>
-                    <div class="achievement-meta">
-                        <span class="meta-org">NPTEL, AWS & Other Platforms</span>
-                        <span class="achievement-tag">Continuous Learning</span>
-                    </div>
-                    <p class="achievement-desc">Completed and continuing certifications on NPTEL, AWS, and other platforms to reinforce cloud, engineering, and applied technology skills — demonstrating commitment to lifelong learning.</p>
-                </div>
-
-                <div class="achievement-card" data-category="Award & Recognition" id="ucd-advantage-award">
-                    <div class="achievement-head">
-                        <h3>UCD Advantage Award</h3>
-                        <div class="date-badge">2024–2025</div>
-                    </div>
-                    <div class="achievement-meta">
-                        <span class="meta-org">University College Dublin</span>
-                        <span class="achievement-tag">Award & Recognition</span>
-                    </div>
-                    <p class="achievement-desc">Awarded the UCD Advantage Award for 2024–2025 in recognition of meaningful engagement beyond academics — reflecting leadership, extracurricular impact, and professional development.</p>
-                    </div>
-            </div>
-        </div>
-    </section>
-    <!-- Skills Section -->
-<section id="skills" class="skills">
-  <div class="container">
-    <h2>Skills & Technologies</h2>
-    <p class="section-subtitle">Comprehensive technical expertise across full-stack development, AI/ML, and cloud platforms</p>
-    
-    <div class="skills-grid">
-      <!-- Frontend -->
-      <div class="skill-category">
-        <h3 class="skill-category-title">💻 Frontend Development</h3>
-        <div class="skill-items">
-          <span class="skill-badge">React</span>
-          <span class="skill-badge">TypeScript</span>
-          <span class="skill-badge">JavaScript</span>
-          <span class="skill-badge">TailwindCSS</span>
-          <span class="skill-badge">HTML5</span>
-          <span class="skill-badge">CSS3</span>
-          <span class="skill-badge">Responsive Design</span>
-          <span class="skill-badge">LeafletJS</span>
-        </div>
-      </div>
-
-      <!-- Backend -->
-      <div class="skill-category">
-        <h3 class="skill-category-title">⚙️ Backend Development</h3>
-        <div class="skill-items">
-          <span class="skill-badge">Python</span>
-          <span class="skill-badge">Flask</span>
-          <span class="skill-badge">Node.js</span>
-          <span class="skill-badge">Express.js</span>
-          <span class="skill-badge">Spring Boot</span>
-          <span class="skill-badge">Java</span>
-          <span class="skill-badge">REST APIs</span>
-          <span class="skill-badge">GraphQL</span>
-        </div>
-      </div>
-
-      <!-- Databases -->
-      <div class="skill-category">
-        <h3 class="skill-category-title">🗄️ Databases</h3>
-        <div class="skill-items">
-          <span class="skill-badge">PostgreSQL</span>
-          <span class="skill-badge">MySQL</span>
-          <span class="skill-badge">SQLite</span>
-          <span class="skill-badge">MongoDB</span>
-          <span class="skill-badge">Firebase</span>
-          <span class="skill-badge">Redis</span>
-          <span class="skill-badge">Database Design</span>
-        </div>
-      </div>
-
-      <!-- AI/ML -->
-      <div class="skill-category">
-        <h3 class="skill-category-title">🤖 AI & Machine Learning</h3>
-        <div class="skill-items">
-          <span class="skill-badge">Python</span>
-          <span class="skill-badge">TensorFlow</span>
-          <span class="skill-badge">scikit-learn</span>
-          <span class="skill-badge">XGBoost</span>
-          <span class="skill-badge">Pandas</span>
-          <span class="skill-badge">NumPy</span>
-          <span class="skill-badge">Jupyter</span>
-          <span class="skill-badge">Data Analysis</span>
-        </div>
-      </div>
-
-      <!-- Cloud & DevOps -->
-      <div class="skill-category">
-        <h3 class="skill-category-title">☁️ Cloud & DevOps</h3>
-        <div class="skill-items">
-          <span class="skill-badge">AWS EC2</span>
-          <span class="skill-badge">AWS RDS</span>
-          <span class="skill-badge">AWS S3</span>
-          <span class="skill-badge">Docker</span>
-          <span class="skill-badge">Docker Compose</span>
-          <span class="skill-badge">Linux</span>
-          <span class="skill-badge">CI/CD</span>
-          <span class="skill-badge">GitHub Actions</span>
-        </div>
-      </div>
-
-      <!-- Tools & Platforms -->
-      <div class="skill-category">
-        <h3 class="skill-category-title">🛠️ Tools & Platforms</h3>
-        <div class="skill-items">
-          <span class="skill-badge">Git & GitHub</span>
-          <span class="skill-badge">VS Code</span>
-          <span class="skill-badge">Postman</span>
-          <span class="skill-badge">Figma</span>
-          <span class="skill-badge">Jira</span>
-          <span class="skill-badge">Slack</span>
-          <span class="skill-badge">npm & pip</span>
-          <span class="skill-badge">Command Line</span>
-        </div>
-      </div>
-
-      <!-- Security -->
-      <div class="skill-category">
-        <h3 class="skill-category-title">🔐 Security & Networking</h3>
-        <div class="skill-items">
-          <span class="skill-badge">JWT Authentication</span>
-          <span class="skill-badge">OAuth 2.0</span>
-          <span class="skill-badge">HTTPS/SSL</span>
-          <span class="skill-badge">SQL Injection Prevention</span>
-          <span class="skill-badge">Burp Suite</span>
-          <span class="skill-badge">OWASP</span>
-          <span class="skill-badge">Networking Basics</span>
-          <span class="skill-badge">Cybersecurity</span>
-        </div>
-      </div>
-
-      <!-- Soft Skills -->
-      <div class="skill-category">
-        <h3 class="skill-category-title">💡 Soft Skills</h3>
-        <div class="skill-items">
-          <span class="skill-badge">Problem Solving</span>
-          <span class="skill-badge">Team Collaboration</span>
-          <span class="skill-badge">Communication</span>
-          <span class="skill-badge">Project Management</span>
-          <span class="skill-badge">Agile Methodology</span>
-          <span class="skill-badge">Leadership</span>
-          <span class="skill-badge">Mentoring</span>
-          <span class="skill-badge">Time Management</span>
-        </div>
-      </div>
-    </div>
-  </div>
+  <ul class="achievements">
+    <li class="reveal"><strong>UCD Advantage Award</strong><span>University College Dublin</span></li>
+    <li class="reveal"><strong>Hackathon Winner — First Place</strong><span>College hackathon</span></li>
+    <li class="reveal"><strong>IBM &amp; Cisco Certifications</strong><span>Cybersecurity &amp; networking</span></li>
+    <li class="reveal"><strong>AWS x New Relic</strong><span>Industry event</span></li>
+    <li class="reveal"><strong>Startup — IDE Bootcamp</strong><span>Selected, Govt. of India</span></li>
+  </ul>
 </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2>Get In Touch</h2>
-            <p class="section-subtitle">Let's connect and discuss opportunities</p>
-            <div class="contact-grid">
-                <div class="contact-card">
-                    <div class="contact-card-icon">📞</div>
-                    <h3>Phone</h3>
-                    <a href="tel:+353899580651" class="contact-value">+353 89 958 0651</a>
-                </div>
-                <div class="contact-card">
-                    <div class="contact-card-icon">✉️</div>
-                    <h3>Email</h3>
-                    <a href="mailto:charansingu09@gmail.com" class="contact-value">charansingu09@gmail.com</a>
-                </div>
-                <div class="contact-card">
-                    <div class="contact-card-icon">📍</div>
-                    <h3>Location</h3>
-                    <p class="contact-value">Dublin, Ireland</p>
-                </div>
-            </div>
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <p class="contact-kicker reveal">What's next?</p>
+  <h2 class="contact-title reveal">LET'S BUILD<br><span class="outline">SOMETHING</span> GREAT</h2>
+  <p class="contact-sub reveal">I'm available for software internships and new-grad roles in Dublin. Authorised to work full-time in Ireland (Stamp 1G, first year).</p>
+  <div class="contact-actions reveal">
+    <a class="btn btn-solid btn-lg magnetic" href="mailto:charansingu09@gmail.com">charansingu09@gmail.com</a>
+    <a class="btn btn-ghost btn-lg magnetic" href="assets/Charan-Singu-Resume.pdf" download>Download Resume ↓</a>
+    <a class="btn btn-ghost btn-lg magnetic" href="assets/Charan-Singu-Resume.pdf" target="_blank" rel="noopener">View Resume ↗</a>
+  </div>
+  <div class="contact-links reveal">
+    <a href="https://github.com/charansingu" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/charan-singu/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="tel:+353899580651">+353 89 958 0651</a>
+    <span>Dublin, Ireland</span>
+  </div>
+</section>
+</main>
 
-            <div class="contact-form-container">
-                <h3>Send Me a Message</h3>
-                <form class="contact-form" id="contactForm">
-                    <div class="form-group">
-                        <label for="name">Your Name</label>
-                        <input type="text" id="name" name="name" placeholder="John Doe" required>
-                    </div>
+<footer>
+  <span>© <span id="year">2026</span> Charan Chowdary Singu</span>
+  <span>Designed &amp; built in Dublin</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
 
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="message">Your Message</label>
-                        <textarea id="message" name="message" placeholder="Tell me about your project or opportunity..." rows="6" required></textarea>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary btn-submit">Send Message</button>
-                </form>
-                <p class="form-note">I'll get back to you as soon as possible!</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Charan Chowdary Singu. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- main script -->
-    <script src="./script.js"></script>
-
-    <!-- Single video modal (keep only this one) -->
-    <div id="videoModal" class="video-modal" aria-hidden="true" role="dialog">
-      <div id="videoBackdrop" class="video-modal-backdrop"></div>
-      <div class="video-modal-content">
-        <button id="closeVideoModal" class="video-modal-close" aria-label="Close">✕</button>
-        <div id="videoModalBody"></div>
-      </div>
-    </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
